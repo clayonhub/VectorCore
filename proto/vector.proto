@@ -1,0 +1,17 @@
+syntax = "proto3";
+package vc;
+option go_package="vectorcore/pb";
+message Payload { bytes json = 1; }
+service Engine {
+ rpc CreateCollection(Payload) returns (Payload);
+ rpc DeleteCollection(Payload) returns (Payload);
+ rpc ListCollections(Payload) returns (Payload);
+ rpc Insert(Payload) returns (Payload);
+ rpc Upsert(Payload) returns (Payload);
+ rpc BatchUpsert(Payload) returns (Payload);
+ rpc GetVector(Payload) returns (Payload);
+ rpc DeleteVector(Payload) returns (Payload);
+ rpc Search(Payload) returns (Payload);
+ rpc GetCollectionStats(Payload) returns (Payload);
+ rpc HealthCheck(Payload) returns (Payload);
+}

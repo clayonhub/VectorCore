@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "vectorcore-client"
+version = "0.1.0"
+description = "HTTPX client for VectorCore"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1"]
+license = {text = "MIT"}
+[tool.setuptools]
+py-modules = ["vectorcore"]

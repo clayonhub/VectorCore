@@ -1,0 +1,128 @@
+{
+  "1000 vectors / 1 nodes": {
+    "size": 1000,
+    "seed": 42,
+    "dimensions": 32,
+    "queries": 50,
+    "k": 10,
+    "ef": 64,
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "ram": "MemTotal:        3942624 kB",
+    "index_and_write_s": 0.4041773489999514,
+    "inserts_per_s": 2474.1614107625815,
+    "nodes": 1,
+    "container_memory_bytes": [
+      8097792
+    ],
+    "restart_until_read_s": 2.1691452139999683,
+    "exact": {
+      "qps_without_pacing": 224.42701818500132,
+      "recall_at_10": 1.0,
+      "p50_ms": 4.080099000020709,
+      "p95_ms": 6.558999000048971,
+      "p99_ms": 8.546698999907676
+    },
+    "hnsw": {
+      "qps_without_pacing": 199.18306420670106,
+      "recall_at_10": 0.984,
+      "p50_ms": 3.558898999926896,
+      "p95_ms": 10.285997999972096,
+      "p99_ms": 10.413997999989988
+    }
+  },
+  "10000 vectors / 1 nodes": {
+    "size": 10000,
+    "seed": 42,
+    "dimensions": 32,
+    "queries": 50,
+    "k": 10,
+    "ef": 64,
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "ram": "MemTotal:        3942624 kB",
+    "index_and_write_s": 8.201931314999456,
+    "inserts_per_s": 1219.2250356586487,
+    "nodes": 1,
+    "container_memory_bytes": [
+      63639552
+    ],
+    "restart_until_read_s": 10.72395428699997,
+    "exact": {
+      "qps_without_pacing": 138.04923928693032,
+      "recall_at_10": 1.0,
+      "p50_ms": 6.547104999981457,
+      "p95_ms": 10.609008999949765,
+      "p99_ms": 21.73581900001409
+    },
+    "hnsw": {
+      "qps_without_pacing": 204.1480374264122,
+      "recall_at_10": 0.758,
+      "p50_ms": 4.16520400005993,
+      "p95_ms": 10.902209000050789,
+      "p99_ms": 11.201508999988619
+    }
+  },
+  "1000 vectors / 2 nodes": {
+    "size": 1000,
+    "seed": 42,
+    "dimensions": 32,
+    "queries": 50,
+    "k": 10,
+    "ef": 64,
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "ram": "MemTotal:        3942624 kB",
+    "index_and_write_s": 0.2924889759999587,
+    "inserts_per_s": 3418.932274562516,
+    "nodes": 2,
+    "container_memory_bytes": [
+      6582272,
+      6119424
+    ],
+    "restart_until_read_s": 2.1276851799999577,
+    "exact": {
+      "qps_without_pacing": 120.8909077691414,
+      "recall_at_10": 1.0,
+      "p50_ms": 9.375672000032864,
+      "p95_ms": 11.423564999972768,
+      "p99_ms": 12.78525999998692
+    },
+    "hnsw": {
+      "qps_without_pacing": 160.02317596477468,
+      "recall_at_10": 0.994,
+      "p50_ms": 5.515182999943136,
+      "p95_ms": 12.118862999955127,
+      "p99_ms": 14.132755999980873
+    }
+  },
+  "10000 vectors / 2 nodes": {
+    "size": 10000,
+    "seed": 42,
+    "dimensions": 32,
+    "queries": 50,
+    "k": 10,
+    "ef": 64,
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "ram": "MemTotal:        3942624 kB",
+    "index_and_write_s": 3.8840060610007185,
+    "inserts_per_s": 2574.661275740514,
+    "nodes": 2,
+    "container_memory_bytes": [
+      34676736,
+      34791424
+    ],
+    "restart_until_read_s": 4.037997528999995,
+    "exact": {
+      "qps_without_pacing": 142.89444116415558,
+      "recall_at_10": 1.0,
+      "p50_ms": 6.411697999965327,
+      "p95_ms": 15.202596999984053,
+      "p99_ms": 18.655496999940624
+    },
+    "hnsw": {
+      "qps_without_pacing": 115.7006951768007,
+      "recall_at_10": 0.888,
+      "p50_ms": 10.173225000016828,
+      "p95_ms": 12.48499799999081,
+      "p99_ms": 12.775897999972585
+    }
+  }
+}

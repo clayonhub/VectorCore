@@ -1,0 +1,61 @@
+name: vectorcore
+services:
+  node:
+    image: vectorcore-node:local
+    build: {context: ., dockerfile: engine/Dockerfile}
+    volumes: ["primary:/data"]
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD","node","probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  pg:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-localdev}
+    volumes: ["accounts:/var/lib/postgresql/data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 3s
+      retries: 20
+  api:
+    image: vectorcore-api:latest
+    build: {context: ., dockerfile: gateway/Dockerfile}
+    environment:
+      NODES: node:50051
+      BOOTSTRAP: ${BOOTSTRAP:-demo=vectorcore-local-demo-key,other=vectorcore-local-other-key}
+      DATABASE_URL: postgres://postgres:${PG_PASSWORD:-localdev}@pg/postgres?sslmode=disable
+      EMBED_URL: http://embed:8000
+      ORIGIN: ${ORIGIN:-http://localhost:5173}
+    ports: ["127.0.0.1:8080:8080"]
+    mem_limit: 256m
+    cpus: 1
+    depends_on:
+      pg: {condition: service_healthy}
+      node: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/ready"]
+      interval: 5s
+  embed:
+    image: vectorcore-embed:latest
+    build: embedding-service
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+  web:
+    image: vectorcore-web:local
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    ports: ["127.0.0.1:5173:8080"]
+    mem_limit: 96m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/"]
+      interval: 5s
+volumes:
+  primary:
+  accounts:

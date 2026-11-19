@@ -1,0 +1,17 @@
+name: vectorcore2
+services:
+  second:
+    image: vectorcore-node:local
+    volumes: ["secondary:/data"]
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD","node","probe"]
+      interval: 5s
+  api:
+    environment:
+      NODES: node:50051,second:50051
+    depends_on:
+      second: {condition: service_healthy}
+volumes:
+  secondary:

@@ -1,0 +1,27 @@
+# Run on one Linux VM per shard after mounting a dedicated ext4 data disk.
+services:
+  node:
+    image: ${NODE_IMAGE:?set immutable node image}
+    user: "10001"
+    restart: unless-stopped
+    volumes: ["/srv/vectorcore/node:/data"]
+    ports: ["${PRIVATE_IP:?private NIC required}:50051:50051"]
+    mem_limit: 1g
+    cpus: 0.75
+    healthcheck:
+      test: ["CMD","node","probe"]
+      interval: 10s
+  pg:
+    image: postgres:16-alpine
+    profiles: ["accounts"]
+    user: "70:70"
+    restart: unless-stopped
+    volumes: ["/srv/vectorcore/accounts:/var/lib/postgresql/data"]
+    ports: ["${PRIVATE_IP}:5432:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-}
+    mem_limit: 256m
+    cpus: 0.25
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 10s

@@ -1,0 +1,13 @@
+# Scope and limitations
+
+Use this as an engineering demo on trusted local infrastructure. It has no production reliability or capacity certification.
+
+- One gateway, fixed shard order, no replicas, automatic migration, multi-node atomicity or snapshot isolation across shards. A search during a batch can observe mixed times. Per-node deadlines can expire while the engine continues working.
+- All live data and graph links reside in memory. JSON snapshots can temporarily multiply memory use. WAL growth is unbounded. Local disk support assumes file locking, fsync and atomic same-directory rename. No disk quota is enforced by the engine.
+- Nearest-only pruning can disconnect vertices. Approximate results may contain fewer than k items. Changed-vector upserts rebuild a graph. Tombstones can slow search and recovery changes graph order. No filtering or vector compression.
+- Operator-provisioned users authenticate with bearer keys. No signup, password flow or delegated roles. Startup re-adds configured bootstrap keys. Removing an environment entry does not delete its stored digest. Revoke it separately. All keys for the owner have equal rights. Metrics include a global request counter.
+- One gateway enforces 32 admitted requests, 100 requests/s per user with burst 150, one embedding request/s with burst 10, eight collections per account and 100000 records per collection. Conservative preflight counts overwrites toward the batch allowance. At capacity delete a row before updating. Limits cannot guarantee that a workload fits available RAM.
+- Internal services have no transport authentication. Do not expose their ports. Local credentials, HTTP and PostgreSQL sslmode=disable are for loopback development. Use a private trusted network, validated transport encryption, external secret storage and independent review before public use.
+- Schema validation is partly dynamic. JSON metadata is limited to 16 KiB per row and Go JSON number handling can lose precision on large integer metadata. Store long identifiers as strings. RPC receive limits may be smaller than worst-case expanded responses.
+- The browser extracts text only, with no OCR. Input caps reduce risk but cannot guarantee safety against hostile PDFs. The encoder truncates at 256 tokens. The graph illustration and failure toggle are simulated. Node observations are successful stats calls, with failures shown as API errors.
+- The benchmark suite includes local startup and API overhead. Four relevance labels are for smoke testing only. CI and Azure execution require separate environments. No cloud deployment or PyPI publication was performed.

@@ -1,0 +1,33 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sanitizer: ["address,undefined", "thread"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev nlohmann-json3-dev zlib1g-dev
+      - run: sh scripts/sanitize.sh ${{ matrix.sanitizer }}
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: gateway/go.mod
+          cache-dependency-path: gateway/go.sum
+      - run: cd gateway && go test -race ./...
+      - run: pip install ./sdk/python playwright && playwright install --with-deps chromium
+      - run: docker compose up --build -d --wait --wait-timeout 300
+      - run: python scripts/e2e.py && python scripts/security.py && python sdk/python/test_client.py && python benchmarks/evaluate.py
+      - run: python scripts/browser.py --served
+      - run: docker compose down
+      - run: docker compose -f docker-compose.yml -f docker-compose.distributed.yml up -d --wait --no-build api
+      - run: python scripts/e2e.py
+      - if: failure()
+        run: docker compose logs --tail 50
